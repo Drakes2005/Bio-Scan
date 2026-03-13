@@ -1,115 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>BioScan</title>
+<title>🌿BioScan</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest"></script>
-
-<style>
-
-body{
-font-family: Arial;
-text-align:center;
-background:#f4f4f4;
-}
-
-h1{
-color:#2e8b57;
-}
-
-button{
-padding:10px 20px;
-font-size:16px;
-background:#2e8b57;
-color:white;
-border:none;
-border-radius:5px;
-cursor:pointer;
-}
-
-img{
-margin-top:20px;
-max-width:300px;
-}
-
-#result{
-margin-top:20px;
-font-size:20px;
-font-weight:bold;
-}
-
-</style>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
 </head>
 
 <body>
 
-<h1>🌿 BioScan</h1>
-<p>Analizador de salud de plantas con inteligencia artificial</p>
+<header>
+<h1>🌿BioScan</h1>
+<p>Aplicamos las matemáticas y multiples cualidades de esta, en una Inteligencia artificial<br> 
+    para detectar enfermedades y distinguir las distintas codiciones en plantas.</p>
+<a href="#ia">Probar la IA</a>
+</header>
 
-<input type="file" id="imageUpload" accept="image/*">
-<br><br>
+<section class="info">
+<h2>¿De que trata este proyecto?</h2>
+<p>
+BioScan es un proyecto escolar que utiliza inteligencia artificial
+para analizar imágenes<br> de hojas y detectar posibles enfermedades.
+</p>
+</section>
 
-<button onclick="predict()">Analizar</button>
+<section class="info">
+<h2>¿Cómo funciona?</h2>
 
-<br>
-<img id="preview">
+<ol>
+<li>Subes una foto de una hoja</li>
+<li>La inteligencia artificial analiza la imagen</li>
+<li>Obtienes un diagnóstico aproximado</li>
+</ol>
+
+</section>
+
+<section id="ia" class="ai-section">
+
+<h2>Probar la Inteligencia Artificial</h2>
+
+<input type="file" id="imageUpload">
 
 <div id="result"></div>
 
-<script>
+</section>
 
-const URL = "https://teachablemachine.withgoogle.com/models/8MhPXbp6U/";
+<section class="info">
+<h2>Sobre el proyecto</h2>
 
-let model;
+<p>
+Este proyecto fue creado para demostrar cómo las matemáticas y otras materias aprendidas en la escuela están presentes en tecnologías modernas como la inteligencia artificial.
 
-async function init() {
+BioScan busca evidenciar que conceptos matemáticos y conocimientos de informática pueden aplicarse para analizar información y reconocer patrones en imágenes, mostrando que lo que aprendemos en clase tiene aplicaciones reales en la tecnología.
+</p>
 
-const modelURL = URL + "model.json";
-const metadataURL = URL + "metadata.json";
+</section>
 
-model = await tmImage.load(modelURL, metadataURL);
-
-}
-
-init();
-
-function predict(){
-
-const input = document.getElementById("imageUpload");
-const preview = document.getElementById("preview");
-
-if(input.files.length == 0){
-alert("Sube una imagen primero");
-return;
-}
-
-preview.src = URL.createObjectURL(input.files[0]);
-
-preview.onload = async function(){
-
-const prediction = await model.predict(preview);
-
-let best = prediction[0];
-
-for(let i=1;i<prediction.length;i++){
-
-if(prediction[i].probability > best.probability){
-best = prediction[i];
-}
-
-}
-
-document.getElementById("result").innerHTML =
-"Resultado: " + best.className +
-" (" + (best.probability*100).toFixed(1) + "%)";
-
-}
-
-}
-
-</script>
+<script src="function.js"></script>
 
 </body>
 </html>
